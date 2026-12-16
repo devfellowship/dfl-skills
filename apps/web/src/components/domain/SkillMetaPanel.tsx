@@ -3,11 +3,12 @@ import { Card } from "@devfellowship/components";
 import type { Skill } from "@/types";
 import { formatDate } from "@/lib/format";
 import { skillMdGithubUrl } from "@/lib/readme";
-import { VisibilitySelect } from "./VisibilitySelect";
+import { useAuth } from "@/hooks/useAuth";
+import { DFL_OS_SKILLS_URL } from "@/consts/dfl-os";
+import { VisibilityBadge } from "./VisibilityBadge";
 
 interface SkillMetaPanelProps {
   skill: Skill;
-  onVisibilityChanged: (visibility: string) => void;
 }
 
 const Divider = () => <div className="h-px bg-[hsl(215_15%_14%)]" />;
@@ -32,7 +33,8 @@ function Row({
   );
 }
 
-export function SkillMetaPanel({ skill, onVisibilityChanged }: SkillMetaPanelProps) {
+export function SkillMetaPanel({ skill }: SkillMetaPanelProps) {
+  const { token } = useAuth();
   const skillMdUrl = skillMdGithubUrl(skill.source, skill.slug);
   return (
     <Card className="flex flex-col gap-[14px] p-[18px]">
@@ -66,12 +68,20 @@ export function SkillMetaPanel({ skill, onVisibilityChanged }: SkillMetaPanelPro
         icon={<Eye className="h-[15px] w-[15px]" />}
         label="Visibility"
         value={
-          <VisibilitySelect
-            source={skill.source}
-            slug={skill.slug}
-            visibility={skill.visibility}
-            onChanged={onVisibilityChanged}
-          />
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <VisibilityBadge visibility={skill.visibility} />
+            {token && (
+              <a
+                href={DFL_OS_SKILLS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-[13px] font-semibold text-[hsl(33_82%_62%)] hover:underline"
+              >
+                Change in DFL OS
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
+            )}
+          </div>
         }
       />
       {skillMdUrl && (
