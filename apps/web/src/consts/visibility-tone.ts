@@ -1,5 +1,3 @@
-import type { Visibility } from "@/types";
-
 // Null prototype: `visibility` is server data, and a plain object would resolve
 // "constructor" or "toString" up the chain into a className.
 export const VISIBILITY_TONE: Record<string, string> = Object.assign(Object.create(null), {
@@ -16,9 +14,3 @@ export const VISIBILITY_LABEL: Record<string, string> = Object.assign(Object.cre
   private: "Private",
 });
 
-/**
- * `public` is absent on purpose: every non-public row lives in the PRIVATE
- * internal-skills repo, so promoting one would publish it to the open internet.
- * The API and a CHECK constraint refuse it too.
- */
-export const RETIERABLE: Visibility[] = ["internal", "leaders", "private"];

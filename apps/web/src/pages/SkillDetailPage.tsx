@@ -38,7 +38,7 @@ export function SkillDetailPage() {
   const [agent, setAgent] = useState("claude-code");
   const [scope, setScope] = useState<Scope>("global");
 
-  const { skill, loading, error, notFound, refetch, applyVisibility } = useSkill(source, slug);
+  const { skill, loading, error, notFound, refetch } = useSkill(source, slug);
   const {
     body: readme,
     raw: readmeRaw,
@@ -119,7 +119,7 @@ export function SkillDetailPage() {
               {/* The pack is offered SECOND: the single-skill install above stays
                   the primary action for a reader who opened this member. */}
               <PartOfPanel packs={skill.partOf} />
-              <SkillMetaPanel skill={skill} onVisibilityChanged={applyVisibility} />
+              <SkillMetaPanel skill={skill} />
               <MaintainerPanel
                 owner={skillOwner(skill)}
                 kind="skill"
